@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Wand2, Palette, Zap, Leaf, Mountain, Dices, Loader2 } from 'lucide-react';
+import { Wand2, Palette, Zap, Leaf, Mountain, Dices, Loader2, Box, Snowflake } from 'lucide-react';
 import { PresetPrompt } from '../types';
 import { generateCreativePrompt } from '../services/geminiService';
 
@@ -12,28 +12,28 @@ interface PromptInputProps {
 
 const PRESETS: PresetPrompt[] = [
   {
-    id: 'zen',
-    label: '枯山水',
-    text: 'Zen garden, raked white sand, black stones, bonsai tree, soft diffused lighting, minimalist, peaceful',
-    icon: <Mountain size={14} />
+    id: 'cyberpunk',
+    label: '赛博朋克',
+    text: '赛博朋克城市夜景，雨后的霓虹灯招牌，孤独的机械武士，蓝紫色调，电影质感，广角镜头',
+    icon: <Zap size={14} />
   },
   {
-    id: 'nature',
-    label: '云雾林',
-    text: 'Misty forest in the morning, sun rays filtering through trees, soft green and white tones, ethereal atmosphere',
+    id: 'ghibli',
+    label: '吉卜力风',
+    text: '吉卜力动画风格，夏日蓝天白云，绿色的草地，骑单车的少女，清新的色彩，手绘质感',
     icon: <Leaf size={14} />
   },
   {
-    id: 'abstract',
-    label: '流沙金',
-    text: 'Abstract texture of flowing white sand and gold dust, marble texture, elegant, bright, high key photography',
-    icon: <Palette size={14} />
+    id: '3d',
+    label: '3D 泡泡',
+    text: '3D渲染，C4D风格，粉色和蓝色的软糖材质泡泡，悬浮在空中，柔和的演播室灯光，极简背景',
+    icon: <Box size={14} />
   },
   {
-    id: 'minimal',
-    label: '极简光',
-    text: 'Minimalist architecture, white concrete geometric shapes, soft shadows, blue sky, aesthetic, clean lines',
-    icon: <Zap size={14} />
+    id: 'snow',
+    label: '极简雪景',
+    text: '极简主义摄影，大面积白色的雪地，一棵孤独的枯树，飞鸟，高对比度，留白构图',
+    icon: <Snowflake size={14} />
   }
 ];
 
@@ -65,7 +65,7 @@ const PromptInput: React.FC<PromptInputProps> = ({ prompt, setPrompt, onGenerate
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="在此处输入描述..."
+            placeholder="输入任何中文描述，AI 将自动优化并生成壁纸..."
             className="w-full bg-transparent text-zen-800 placeholder-zen-400/70 p-4 outline-none resize-none text-base min-h-[110px] rounded-xl"
             disabled={loading}
             style={{ lineHeight: '1.6' }}
@@ -116,7 +116,7 @@ const PromptInput: React.FC<PromptInputProps> = ({ prompt, setPrompt, onGenerate
       <div className="space-y-3 pt-2">
         <div className="flex justify-center items-center gap-2">
             <div className="h-px w-8 bg-zen-200"></div>
-            <p className="text-[10px] uppercase tracking-widest text-zen-400">灵感预设</p>
+            <p className="text-[10px] uppercase tracking-widest text-zen-400">多元风格</p>
             <div className="h-px w-8 bg-zen-200"></div>
         </div>
         
